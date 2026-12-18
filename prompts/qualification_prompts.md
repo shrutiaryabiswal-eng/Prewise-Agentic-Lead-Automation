@@ -91,8 +91,21 @@ Compare:
 - Average response latency
 - Token usage and estimated cost
 
+
 ## Evaluation Status
 
-The current `evaluation/run_evaluation.py` uses a deterministic rule-based simulated extraction baseline. It does not execute or compare Prompt v1.0 and Prompt v2.0 through Gemini.
+A Gemini prompt comparison was completed using 35 synthetic lead examples and the gemini-3.5-flash-lite model.
 
-Therefore, no measured prompt-version winner is claimed in this project yet. A fair comparison requires running both prompts against the same cases with a configured model API and recording the results.
+| Metric | Prompt v1.0 | Prompt v2.0 |
+|---|---:|---:|
+| Accuracy | 80.00% | 91.43% |
+| HOT recall | 88.89% | 88.89% |
+| Successful requests | 35 | 35 |
+| Failed requests | 0 | 0 |
+| Average latency | 1515.85 ms | 1534.42 ms |
+
+Prompt v2.0 was selected as the preferred prompt based on its higher overall accuracy and improved HUMAN_REVIEW classification on this synthetic dataset.
+
+The comparison measures final workflow classification, not field-level extraction accuracy. The dataset is small and is not an independent holdout set.
+
+The runtime qualification prompt is maintained in agents/qualifier.py. The experiment variants are maintained separately in evaluation/compare_prompts.py.
