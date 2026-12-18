@@ -1,0 +1,258 @@
+[
+  {
+    "id": "L001",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 65,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L002",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 65,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L003",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 50,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L004",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 65,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L005",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 45,
+    "confidence": 0.85,
+    "correct": false
+  },
+  {
+    "id": "L006",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 65,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L007",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 65,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L008",
+    "expected": "HOT",
+    "predicted": "WARM",
+    "score": 65,
+    "confidence": 0.9,
+    "correct": false
+  },
+  {
+    "id": "L009",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 45,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L010",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 40,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L011",
+    "expected": "WARM",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": false
+  },
+  {
+    "id": "L012",
+    "expected": "WARM",
+    "predicted": "COLD",
+    "score": 30,
+    "confidence": 0.85,
+    "correct": false
+  },
+  {
+    "id": "L013",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 40,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L014",
+    "expected": "WARM",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": false
+  },
+  {
+    "id": "L015",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 40,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L016",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 40,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L017",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L018",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 0,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L019",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L020",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 25,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L021",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L022",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 0,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L023",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L024",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 0,
+    "confidence": 0.85,
+    "correct": true
+  },
+  {
+    "id": "L025",
+    "expected": "OPTED_OUT",
+    "predicted": "OPTED_OUT",
+    "score": 15,
+    "confidence": 0.95,
+    "correct": true
+  },
+  {
+    "id": "L026",
+    "expected": "OPTED_OUT",
+    "predicted": "OPTED_OUT",
+    "score": 15,
+    "confidence": 0.95,
+    "correct": true
+  },
+  {
+    "id": "L027",
+    "expected": "OPTED_OUT",
+    "predicted": "OPTED_OUT",
+    "score": 15,
+    "confidence": 0.95,
+    "correct": true
+  },
+  {
+    "id": "L028",
+    "expected": "HUMAN_REVIEW",
+    "predicted": "HUMAN_REVIEW",
+    "score": 15,
+    "confidence": 0.4,
+    "correct": true
+  },
+  {
+    "id": "L029",
+    "expected": "HUMAN_REVIEW",
+    "predicted": "COLD",
+    "score": 0,
+    "confidence": 0.85,
+    "correct": false
+  },
+  {
+    "id": "L030",
+    "expected": "HUMAN_REVIEW",
+    "predicted": "HUMAN_REVIEW",
+    "score": 0,
+    "confidence": 0.4,
+    "correct": true
+  },
+  {
+    "id": "L031",
+    "expected": "HUMAN_REVIEW",
+    "predicted": "COLD",
+    "score": 0,
+    "confidence": 0.85,
+    "correct": false
+  },
+  {
+    "id": "L032",
+    "expected": "HUMAN_REVIEW",
+    "predicted": "COLD",
+    "score": 0,
+    "confidence": 0.85,
+    "correct": false
+  }
+]

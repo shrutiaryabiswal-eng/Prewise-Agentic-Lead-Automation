@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+google-genai
+sqlalchemy
+streamlit
+pandas
+numpy
+scikit-learn
+pytest
+httpx
+tenacity
+email-validator
