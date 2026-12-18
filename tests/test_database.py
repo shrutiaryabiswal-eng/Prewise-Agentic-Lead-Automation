@@ -81,7 +81,7 @@ def test_phone_number_is_normalized(monkeypatch, tmp_path):
         make_lead(phone="+91 98765-43210")
     )
 
-    assert result["phone"] == "919876543210"
+    assert result["phone"] == "9876543210"
 
 
 def test_audit_log_is_saved(monkeypatch, tmp_path):
@@ -102,3 +102,43 @@ def test_audit_log_is_saved(monkeypatch, tmp_path):
         ).fetchone()
 
     assert row["event_type"] == "TEST_EVENT"
+def test_same_phone_is_deduplicated_across_sources(
+    monkeypatch, tmp_path
+):
+    setup_test_db(monkeypatch, tmp_path)
+
+    first = database.save_lead(make_lead())
+
+    second = database.save_lead(
+        make_lead(
+            lead_id="lead-2",
+            source="instagram",
+            email=None,
+            phone="+91 98765-43210",
+            sender_id="instagram-user-456",
+            event_id="event-2",
+        )
+    )
+
+    assert first["id"] == second["id"]
+    assert second["duplicate"] is True
+
+
+def test_new_event_from_same_customer_reuses_lead(
+    monkeypatch, tmp_path
+):
+    setup_test_db(monkeypatch, tmp_path)
+
+    first = database.save_lead(make_lead())
+
+    second = database.save_lead(
+        make_lead(
+            lead_id="lead-2",
+            event_id="event-2",
+            message="We also need an AI assistant.",
+        )
+    )
+
+    assert first["id"] == second["id"]
+    assert second["duplicate"] is True
+    assert second["duplicate_event"] is False

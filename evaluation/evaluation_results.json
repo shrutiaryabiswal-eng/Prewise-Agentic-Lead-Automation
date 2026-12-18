@@ -254,5 +254,29 @@
     "score": 0,
     "confidence": 0.4,
     "correct": true
+  },
+  {
+    "id": "L033",
+    "expected": "HOT",
+    "predicted": "HOT",
+    "score": 90,
+    "confidence": 0.9,
+    "correct": true
+  },
+  {
+    "id": "L034",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 45,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L035",
+    "expected": "COLD",
+    "predicted": "COLD",
+    "score": 15,
+    "confidence": 0.85,
+    "correct": true
   }
 ]

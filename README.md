@@ -1,2 +1,220 @@
-# Prewise-Agentic-Lead-Automation
-Agentic AI Lead Automation – Capture, Qualify, Store, Score and Act
+# Prewise Agentic Lead Automation
+
+An AI-assisted lead automation system that captures leads from multiple sources, extracts qualification details, scores leads, stores records, and selects the next action.
+
+## 1. Project Overview
+
+The workflow follows five stages:
+
+1. **Capture** – Accept website and Instagram-style lead payloads.
+2. **Qualify** – Extract service requirements, budget, timeline, use case, intent, and other signals.
+3. **Store** – Save leads and event records in SQLite with duplicate detection.
+4. **Score** – Classify leads as HOT, WARM, COLD, OPTED_OUT, or HUMAN_REVIEW.
+5. **Act** – Select a routing decision based on the lead's final state.
+
+## 2. Architecture
+
+```text
+Website Webhook ─┐
+                 ├──> Input Validation
+Instagram Webhook┘
+                        |
+                        v
+                 Lead Normalization
+                        |
+                        v
+                 SQLite Lead Storage
+                 (Deduplication)
+                        |
+                        v
+                 Lead Qualification
+                        |
+                        v
+                   Lead Scoring
+                        |
+                        v
+                  State Machine
+                        |
+                        v
+                  Route Selection
+                        |
+          ┌─────────────┼──────────────┐
+          v             v              v
+        HOT           WARM/COLD    HUMAN REVIEW
+   Consultation      Follow-up      Manual review
+      route            route
+          |
+          v
+       Audit Logs
+```
+
+The current routing layer selects and returns actions. It does not independently book consultations or send follow-up messages.
+
+## 3. Technology Stack
+
+- Python
+- FastAPI
+- Pydantic
+- SQLite
+- Google Gemini API integration
+- Pytest
+
+## 4. Project Structure
+
+```text
+Prewise-Agentic-Lead-Automation/
+├── agents/
+│   ├── qualifier.py
+│   ├── scorer.py
+│   ├── state_machine.py
+│   └── workflow.py
+├── api/
+│   └── webhooks.py
+├── database/
+├── evaluation/
+│   ├── dataset.py
+│   ├── run_evaluation.py
+│   └── evaluation_results.json
+├── integrations/
+├── tests/
+│   ├── test_database.py
+│   ├── test_scorer.py
+│   └── test_state_machine.py
+├── database.py
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+## 5. Setup and Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/shrutiaryabiswal-eng/Prewise-Agentic-Lead-Automation.git
+cd Prewise-Agentic-Lead-Automation
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Keep `.env` private. Never commit API keys or real customer information.
+
+## 6. Run the Application
+
+Start the FastAPI server:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+Open the API documentation:
+
+http://127.0.0.1:8000/docs
+
+Webhook endpoints:
+
+- `POST /webhooks/website`
+- `POST /webhooks/instagram`
+
+Use synthetic data when testing.
+
+## 7. Lead Scoring
+
+The scoring component considers signals such as:
+
+- Buying intent
+- Budget availability
+- Project timeline
+- Use case
+- Decision-maker signals
+- Contact availability
+
+The workflow assigns one of these outcomes:
+
+| Category | Meaning |
+|---|---|
+| HOT | Strong buying signals and high priority |
+| WARM | Potential lead requiring follow-up |
+| COLD | Low or early-stage buying intent |
+| OPTED_OUT | Must be excluded from outreach |
+| HUMAN_REVIEW | Requires human assessment |
+
+Sensitive requests, unclear information, and human-review requests should not be treated as ordinary automated sales opportunities.
+
+## 8. Duplicate Handling and Auditability
+
+The SQLite storage layer includes:
+
+- Lead records
+- Webhook event records
+- Qualification results
+- Audit logs
+- Error queue
+
+Event identifiers support idempotency. Email and normalized phone matching support cross-source duplicate detection.
+
+## 9. Tests
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+Run the evaluation:
+
+```bash
+python -m evaluation.run_evaluation
+```
+
+The current synthetic evaluation contains 35 test leads.
+
+Latest recorded results:
+
+| Metric | Result |
+|---|---:|
+| Synthetic leads | 35 |
+| Correct predictions | 35/35 |
+| Overall accuracy | 100% |
+| HOT lead recall | 100% |
+
+**Evaluation limitation:** The evaluation runner uses a deterministic, rule-based simulated extraction baseline. These results do not represent a measured 100% accuracy for Gemini or for real-world leads.
+
+## 10. Current Scope and Limitations
+
+- Gemini-based qualification is integrated in the qualification module and requires a valid API key to run.
+- The synthetic evaluation uses a separate rule-based baseline.
+- Routing decisions are generated by the workflow; external CRM updates, consultation booking, and message delivery are not confirmed integrations.
+- Evaluation results are based on a small synthetic dataset and should not be interpreted as production performance.
+- Production deployment would require additional monitoring, security testing, rate limiting, and integration testing.
+
+## 11. Responsible Automation
+
+- Use synthetic data for development and evaluation.
+- Protect API keys and personal information.
+- Respect opt-out requests.
+- Route sensitive or uncertain cases to human review.
+- Do not invent prices, availability, or business commitments.
+- Treat incoming lead messages as untrusted input.
+
+## 12. Repository
+
+GitHub: https://github.com/shrutiaryabiswal-eng/Prewise-Agentic-Lead-Automation

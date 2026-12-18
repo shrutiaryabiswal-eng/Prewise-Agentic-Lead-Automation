@@ -79,6 +79,15 @@ def init_db():
         """)
 
 
+def normalize_phone(phone):
+    if not phone:
+        return None
+    digits = "".join(ch for ch in str(phone) if ch.isdigit())
+    if len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    return digits or None
+
+
 def save_lead(lead):
     now = datetime.now(timezone.utc).isoformat()
 
@@ -86,7 +95,7 @@ def save_lead(lead):
     email = email.strip().lower() if email else None
 
     phone = lead.get("phone")
-    phone = "".join(ch for ch in phone if ch.isdigit()) if phone else None
+    phone = normalize_phone(phone)
 
     sender_id = lead.get("sender_id")
     event_id = lead["event_id"]

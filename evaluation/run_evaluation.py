@@ -68,6 +68,7 @@ def simulated_extraction(message, expected=None):
         "20 days",
         "immediately",
         "urgently",
+        "asap",
         "one month",
     ]
     has_timeline = any(term in text for term in timeline_terms)
@@ -131,6 +132,7 @@ def simulated_extraction(message, expected=None):
                 "next week",
                 "immediately",
                 "urgently",
+                "asap",
                 "within one month",
                 "one month",
                 "next quarter",
