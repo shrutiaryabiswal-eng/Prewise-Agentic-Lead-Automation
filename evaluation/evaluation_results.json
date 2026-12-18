@@ -2,72 +2,72 @@
   {
     "id": "L001",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 65,
+    "predicted": "HOT",
+    "score": 85,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L002",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 65,
+    "predicted": "HOT",
+    "score": 85,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L003",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 50,
+    "predicted": "HOT",
+    "score": 90,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L004",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 65,
+    "predicted": "HOT",
+    "score": 90,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L005",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 45,
-    "confidence": 0.85,
-    "correct": false
+    "predicted": "HOT",
+    "score": 85,
+    "confidence": 0.9,
+    "correct": true
   },
   {
     "id": "L006",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 65,
+    "predicted": "HOT",
+    "score": 85,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L007",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 65,
+    "predicted": "HOT",
+    "score": 90,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L008",
     "expected": "HOT",
-    "predicted": "WARM",
-    "score": 65,
+    "predicted": "HOT",
+    "score": 85,
     "confidence": 0.9,
-    "correct": false
+    "correct": true
   },
   {
     "id": "L009",
     "expected": "WARM",
     "predicted": "WARM",
-    "score": 45,
+    "score": 55,
     "confidence": 0.85,
     "correct": true
   },
@@ -75,28 +75,12 @@
     "id": "L010",
     "expected": "WARM",
     "predicted": "WARM",
-    "score": 40,
+    "score": 50,
     "confidence": 0.8,
     "correct": true
   },
   {
     "id": "L011",
-    "expected": "WARM",
-    "predicted": "COLD",
-    "score": 15,
-    "confidence": 0.85,
-    "correct": false
-  },
-  {
-    "id": "L012",
-    "expected": "WARM",
-    "predicted": "COLD",
-    "score": 30,
-    "confidence": 0.85,
-    "correct": false
-  },
-  {
-    "id": "L013",
     "expected": "WARM",
     "predicted": "WARM",
     "score": 40,
@@ -104,12 +88,28 @@
     "correct": true
   },
   {
+    "id": "L012",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 55,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
+    "id": "L013",
+    "expected": "WARM",
+    "predicted": "WARM",
+    "score": 50,
+    "confidence": 0.8,
+    "correct": true
+  },
+  {
     "id": "L014",
     "expected": "WARM",
-    "predicted": "COLD",
-    "score": 15,
-    "confidence": 0.85,
-    "correct": false
+    "predicted": "WARM",
+    "score": 40,
+    "confidence": 0.8,
+    "correct": true
   },
   {
     "id": "L015",
@@ -123,7 +123,7 @@
     "id": "L016",
     "expected": "WARM",
     "predicted": "WARM",
-    "score": 40,
+    "score": 50,
     "confidence": 0.8,
     "correct": true
   },
@@ -226,10 +226,10 @@
   {
     "id": "L029",
     "expected": "HUMAN_REVIEW",
-    "predicted": "COLD",
+    "predicted": "HUMAN_REVIEW",
     "score": 0,
-    "confidence": 0.85,
-    "correct": false
+    "confidence": 0.4,
+    "correct": true
   },
   {
     "id": "L030",
@@ -242,17 +242,17 @@
   {
     "id": "L031",
     "expected": "HUMAN_REVIEW",
-    "predicted": "COLD",
+    "predicted": "HUMAN_REVIEW",
     "score": 0,
-    "confidence": 0.85,
-    "correct": false
+    "confidence": 0.4,
+    "correct": true
   },
   {
     "id": "L032",
     "expected": "HUMAN_REVIEW",
-    "predicted": "COLD",
+    "predicted": "HUMAN_REVIEW",
     "score": 0,
-    "confidence": 0.85,
-    "correct": false
+    "confidence": 0.4,
+    "correct": true
   }
 ]

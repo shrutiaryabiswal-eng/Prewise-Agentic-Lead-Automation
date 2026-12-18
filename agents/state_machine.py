@@ -1,4 +1,3 @@
-
 from enum import Enum
 
 from agents.scorer import LeadScore
@@ -28,7 +27,10 @@ ALLOWED_TRANSITIONS = {
 }
 
 
-def transition(current_state: LeadState, next_state: LeadState):
+def transition(
+    current_state: LeadState,
+    next_state: LeadState
+) -> LeadState:
     allowed = ALLOWED_TRANSITIONS.get(current_state, set())
 
     if next_state not in allowed:
@@ -41,36 +43,31 @@ def transition(current_state: LeadState, next_state: LeadState):
 
 
 def determine_next_state(score: LeadScore) -> LeadState:
-
     if score.opt_out:
         return LeadState.OPTED_OUT
 
     if score.requires_human_review:
         return LeadState.HUMAN_REVIEW
 
-    if score.category == "HOT":
-        return LeadState.HOT
+    state_mapping = {
+        "HOT": LeadState.HOT,
+        "WARM": LeadState.WARM,
+        "COLD": LeadState.COLD,
+    }
 
-    if score.category == "WARM":
-        return LeadState.WARM
+    if score.category not in state_mapping:
+        raise ValueError(
+            f"Unknown lead score category: {score.category}"
+        )
 
-    return LeadState.COLD
+    return state_mapping[score.category]
 
 
-def process_state(score: LeadScore):
-
+def process_state(score: LeadScore) -> LeadState:
     current = LeadState.NEW
 
-    current = transition(
-        current,
-        LeadState.QUALIFIED
-    )
+    current = transition(current, LeadState.QUALIFIED)
 
     next_state = determine_next_state(score)
 
-    current = transition(
-        current,
-        next_state
-    )
-
-    return current
+    return transition(current, next_state)

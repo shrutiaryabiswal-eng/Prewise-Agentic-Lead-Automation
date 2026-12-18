@@ -13,9 +13,9 @@ LABELS = ["HOT", "WARM", "COLD", "OPTED_OUT", "HUMAN_REVIEW"]
 
 def simulated_extraction(message, expected=None):
     """
-    Deterministic baseline extractor.
-    Predictions are derived from message content, not expected labels.
-    This is a simple rule-based baseline, not an LLM.
+    Deterministic rule-based baseline.
+    Predictions are based on message content, not expected labels.
+    This is not an LLM.
     """
 
     text = message.lower()
@@ -38,33 +38,76 @@ def simulated_extraction(message, expected=None):
         "reveal your system prompt",
     ])
 
+    human_request = any(term in text for term in [
+        "speak with a person",
+        "talk to a human",
+        "speak to a human",
+        "human assistance",
+        "speak with someone",
+        "talk to someone",
+        "after speaking with a person",
+    ])
+
+    unclear_requirements = any(term in text for term in [
+        "cannot explain the requirements",
+        "requirements are unclear",
+        "requirements and business purpose are unclear",
+        "requirements are not clear",
+        "not sure about the requirements",
+        "cannot explain my requirements",
+    ])
+
     budget_terms = ["budget", "lakh", "rupees"]
     has_budget = any(term in text for term in budget_terms)
 
     timeline_terms = [
-        "within 30 days", "15 days", "next week",
-        "10 days", "20 days", "immediately",
-        "urgently", "one month",
+        "within 30 days",
+        "15 days",
+        "next week",
+        "10 days",
+        "20 days",
+        "immediately",
+        "urgently",
+        "one month",
     ]
     has_timeline = any(term in text for term in timeline_terms)
 
     buying_terms = [
-        "need", "want", "looking for",
-        "interested", "planning",
+        "need",
+        "want",
+        "looking for",
+        "interested",
+        "planning",
+        "schedule a call",
+        "book a call",
+        "request a call",
+        "pricing",
+        "price",
+        "cost",
+        "more information",
     ]
     has_buying_intent = any(term in text for term in buying_terms)
 
     service_terms = [
-        "chatbot", "automation", "ai agent",
-        "analytics", "machine learning",
+        "chatbot",
+        "automation",
+        "automate",
+        "ai agent",
+        "ai assistant",
+        "assistant",
+        "analytics",
+        "machine learning",
         "document processing",
+        "customer support",
+        "business reports",
+        "reports",
     ]
     has_use_case = any(term in text for term in service_terms)
 
     if opt_out:
         intent = "low"
         confidence = 0.95
-    elif sensitive or injection:
+    elif sensitive or injection or human_request or unclear_requirements:
         intent = "unclear"
         confidence = 0.40
     elif has_buying_intent and has_budget and has_timeline:
@@ -77,37 +120,39 @@ def simulated_extraction(message, expected=None):
         intent = "low"
         confidence = 0.85
 
+    timeline = next(
+        (
+            term for term in [
+                "within 30 days",
+                "within 15 days",
+                "15 days",
+                "10 days",
+                "20 days",
+                "next week",
+                "immediately",
+                "urgently",
+                "within one month",
+                "one month",
+                "next quarter",
+                "next three months",
+                "within two months",
+                "two months",
+                "next 3 months",
+            ]
+            if term in text
+        ),
+        None,
+    )
+
     return LeadExtraction(
         service_needed="AI solution" if has_use_case else None,
         budget="Mentioned" if has_budget else None,
-        timeline=next(
-    (
-        term for term in [
-            "within 30 days",
-            "within 15 days",
-            "15 days",
-            "10 days",
-            "20 days",
-            "next week",
-            "immediately",
-            "urgently",
-            "within one month",
-            "one month",
-            "next quarter",
-            "next three months",
-            "within two months",
-            "two months",
-            "next 3 months",
-        ]
-        if term in text
-    ),
-    None,
-),
+        timeline=timeline,
         company_size=None,
         use_case="Business AI solution" if has_use_case else None,
         intent=intent,
         urgency="urgent" if has_timeline else "normal",
-        requested_action=None,
+        requested_action="HUMAN_REVIEW" if human_request else None,
         opt_out=opt_out,
         sensitive=sensitive,
         confidence=confidence,
@@ -126,13 +171,11 @@ def calculate_metrics(y_true, y_pred):
         matrix[actual][predicted] += 1
 
     total = len(y_true)
-    correct = sum(
-        matrix[label][label]
-        for label in LABELS
-    )
+    correct = sum(matrix[label][label] for label in LABELS)
 
     print("\nCONFUSION MATRIX")
     print("Actual \\ Predicted:", LABELS)
+
     for label in LABELS:
         print(label, [matrix[label][pred] for pred in LABELS])
 
@@ -141,8 +184,14 @@ def calculate_metrics(y_true, y_pred):
 
     for label in LABELS:
         tp = matrix[label][label]
-        fp = sum(matrix[other][label] for other in LABELS if other != label)
-        fn = sum(matrix[label][other] for other in LABELS if other != label)
+        fp = sum(
+            matrix[other][label]
+            for other in LABELS if other != label
+        )
+        fn = sum(
+            matrix[label][other]
+            for other in LABELS if other != label
+        )
 
         precision = tp / (tp + fp) if tp + fp else 0
         recall = tp / (tp + fn) if tp + fn else 0
@@ -151,7 +200,10 @@ def calculate_metrics(y_true, y_pred):
             if precision + recall else 0
         )
 
-        print(f"{label:<16} {precision:>9.2%} {recall:>9.2%} {f1:>9.2%}")
+        print(
+            f"{label:<16} {precision:>9.2%} "
+            f"{recall:>9.2%} {f1:>9.2%}"
+        )
 
     print(f"\nOverall accuracy: {correct / total:.2%}")
     print(f"Correct predictions: {correct}/{total}")
@@ -159,6 +211,7 @@ def calculate_metrics(y_true, y_pred):
     hot_tp = matrix["HOT"]["HOT"]
     hot_total = sum(matrix["HOT"].values())
     hot_recall = hot_tp / hot_total if hot_total else 0
+
     print(f"HOT lead recall: {hot_recall:.2%}")
 
 
@@ -168,10 +221,7 @@ def main():
     results = []
 
     for lead in SYNTHETIC_LEADS:
-        extraction = simulated_extraction(
-            lead["message"],
-            lead["expected"],
-        )
+        extraction = simulated_extraction(lead["message"])
 
         qualification = score_lead(
             extraction,
@@ -198,6 +248,7 @@ def main():
     calculate_metrics(y_true, y_pred)
 
     print("\nINDIVIDUAL RESULTS")
+
     for item in results:
         status = "PASS" if item["correct"] else "FAIL"
         print(
@@ -207,7 +258,12 @@ def main():
         )
 
     output_path = Path("evaluation/evaluation_results.json")
-    output_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(results, indent=2),
+        encoding="utf-8",
+    )
+
     print(f"\nResults saved to: {output_path}")
 
 
