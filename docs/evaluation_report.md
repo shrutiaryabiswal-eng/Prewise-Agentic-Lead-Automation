@@ -2,18 +2,22 @@
 
 ## 1. Objective
 
-Evaluate the lead classification and routing logic using a synthetic dataset covering buying intent, lead urgency, opt-outs, human-review cases, and noisy messages.
+Evaluate the lead classification and routing logic using a synthetic dataset covering buying intent, urgency, opt-outs, human-review cases, incomplete information, noisy messages, and adversarial input.
 
 ## 2. Dataset
 
-- Total synthetic cases: 35
-- HOT: 9
-- WARM: 9
-- COLD: 9
-- OPTED_OUT: 3
-- HUMAN_REVIEW: 5
+The evaluation contains 35 synthetic cases:
 
-The dataset also includes noisy messages, incomplete information, sensitive scenarios, and adversarial input.
+| Expected category | Number of cases |
+|---|---:|
+| HOT | 9 |
+| WARM | 9 |
+| COLD | 9 |
+| OPTED_OUT | 3 |
+| HUMAN_REVIEW | 5 |
+| **Total** | **35** |
+
+The dataset includes noisy messages, incomplete information, sensitive scenarios, and adversarial input.
 
 ## 3. Classification Results
 
@@ -46,23 +50,25 @@ Rows represent actual labels; columns represent predicted labels.
 | OPTED_OUT | 0 | 0 | 0 | 3 | 0 |
 | HUMAN_REVIEW | 0 | 0 | 0 | 0 | 5 |
 
-## 5. Evaluation Method
+## 5. Evaluation Methodology
 
-The evaluation runner uses a deterministic, rule-based simulated extraction function and the project's scoring and state-transition logic.
+The evaluation runner uses a deterministic, rule-based simulated extraction function followed by the project's scoring and state-transition logic.
 
-It does not call Gemini for these 35 evaluation cases. Therefore, these metrics measure performance on this synthetic test set only. They do not establish real-world accuracy or Gemini model performance.
+It does not call Gemini for these 35 evaluation cases.
 
-## 6. Failure Analysis and Improvement
+Consequently, these metrics measure the behavior of the rule-based baseline on this particular synthetic dataset. They do not establish Gemini model accuracy, production performance, or generalization to unseen real-world leads.
 
-An initial noisy HOT lead containing the term "ASAP" was classified as WARM because the simulated extraction baseline did not recognize that urgency phrase.
+## 6. Failure Analysis and Iteration
+
+During an earlier evaluation, a noisy HOT lead containing the term "ASAP" was classified as WARM because the simulated extraction baseline did not recognize that urgency phrase.
 
 The timeline detection and extraction rules were updated to recognize "ASAP". The evaluation was rerun, and the case was then classified as HOT.
 
-This demonstrates a targeted improvement to the rule-based baseline. The final result should not be interpreted as independent validation on unseen real-world data.
+This demonstrates an iterative improvement to the rule-based baseline. Because the same synthetic examples were used during refinement, the final result is not an independent holdout evaluation.
 
-## 7. Additional Evaluation Coverage
+## 7. Automated Test Coverage
 
-The automated test suite currently includes tests for:
+The automated test suite includes tests for:
 
 - Duplicate webhook event idempotency
 - Cross-source email deduplication
@@ -75,23 +81,24 @@ The automated test suite currently includes tests for:
 - Low-confidence human review
 - Valid and invalid state transitions
 
-Latest test run: 20 passed.
+Latest recorded test run: **20 passed**.
 
 ## 8. Metrics Not Yet Measured
 
-The current evaluation does not provide measured results for:
+The following areas require further evaluation:
 
 - Field-level extraction accuracy against independently annotated labels
-- Actual Gemini prompt v1.0 versus v2.0 comparison
+- Actual Gemini Prompt v1.0 versus Prompt v2.0 comparison
 - Production routing correctness
 - End-to-end latency distribution
-- Token usage or model cost
+- Token usage and model cost
 - Real-world conversion performance
+- Quantitative duplicate-detection benchmark
 
 Duplicate handling is covered by unit tests, but a separate quantitative duplicate-detection benchmark has not yet been reported.
 
 ## 9. Conclusion
 
-The current implementation passes its 35 synthetic classification cases and 20 automated unit tests. The evaluation provides an initial validation of the rule-based scoring and state-transition logic.
+The implementation passes its 35 synthetic classification cases and 20 automated tests.
 
-Further work is required to compare actual LLM prompt versions, evaluate on independently labelled data, measure latency and cost, and validate external integrations before production deployment.
+The results provide an initial validation of the rule-based scoring and state-transition logic. Further work is required to compare actual LLM prompt versions, evaluate on independently labelled data, measure latency and cost, and validate external integrations before production deployment.
